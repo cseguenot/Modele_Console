@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Outils.TConsole
+namespace ConsoleAppTools.TConsole
 {
     /// <summary>
     /// Modélise une page d'application console

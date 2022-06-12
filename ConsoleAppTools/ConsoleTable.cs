@@ -6,7 +6,7 @@ using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace Outils.TConsole
+namespace ConsoleAppTools.TConsole
 {
 	public enum Formats { MarkDown, Alternative, Minimal }
 
@@ -45,7 +45,7 @@ namespace Outils.TConsole
 		/// <param name="items">liste des items du tableau</param>
 		/// <param name="columnLabel">libellé de colonne utilisé si les items sont de type valeur ou string</param>
 		/// <returns>Le tableau créé</returns>
-		public static ConsoleTable From<T>(IEnumerable<T> items, string columnLabel = null)
+		public static ConsoleTable From<T>(IEnumerable<T> items, string columnLabel = "")
 		{
 			var table = new ConsoleTable();
 
@@ -56,7 +56,10 @@ namespace Outils.TConsole
 					throw new ArgumentNullException("Le libellé de la colonne unique doit être fourni");
 
 				table.Columns.Add(columnLabel);
-				foreach (var i in items) table.AddRow(i);
+				foreach (T i in items)
+				{
+					if (i != null) table.AddRow(i);
+				}
 			}
 			else
 			{
@@ -70,11 +73,11 @@ namespace Outils.TConsole
 					var att = props[p].GetCustomAttribute<DisplayAttribute>();
 					if (att == null)
 						table.Columns.Add(props[p].Name);
-					else if (att.ShortName.ToLower() != "none")
-						table.Columns.Add(att.ShortName);
+					else if (att.ShortName?.ToLower() != "none")
+						table.Columns.Add(att.ShortName??"");
 
 					// Si la colonne doit être affichée, on mémorise l'indice de la propriété correspondante
-					if (att == null || att.ShortName.ToLower() != "none")
+					if (att == null || att.ShortName?.ToLower() != "none")
 						visibleColumnsIndex.Add(p);
 				}
 

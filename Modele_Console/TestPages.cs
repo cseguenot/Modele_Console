@@ -1,11 +1,12 @@
-﻿using System;
+﻿using ConsoleAppTools.TConsole;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Outils.TConsole
+namespace TestConsole
 {
 	public class PageTestAccueil : MenuPage
 	{
@@ -14,9 +15,9 @@ namespace Outils.TConsole
 			Menu.AddOption("0", "Quitter l'application",
 				() => Environment.Exit(0));
 			Menu.AddOption("1", "Test Menus",
-				() => TestApp.Instance.NavigateTo(typeof(PageTestMenus)));
+				() => TestApp.App.NavigateTo(typeof(PageTestMenus)));
 			Menu.AddOption("2", "Test tableaux",
-				() => TestApp.Instance.NavigateTo(typeof(PageTestTableaux)));
+				() => TestApp.App.NavigateTo(typeof(PageTestTableaux)));
 		}
 	}
 

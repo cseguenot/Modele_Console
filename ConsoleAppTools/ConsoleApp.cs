@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 
-namespace Outils.TConsole
+namespace ConsoleAppTools.TConsole
 {
 	/// <summary>
 	/// Modélise une application console avec des pages et une navigation entre les pages
 	/// </summary>
 	public abstract class ConsoleApplication
 	{
-		// Dictinnaire des pages de l'application
+		// Dictionnaire des pages de l'application
 		// Chaque page est identifiée par son type
 		private Dictionary<Type, Page> _pages;
 
@@ -28,7 +28,8 @@ namespace Outils.TConsole
 		{
 			get
 			{
-				return (History.Any()) ? History.Peek() : null;
+				if (History.Any()) return History.Peek();
+				throw new InvalidOperationException("Aucune page n'a été ajoutée à l'application");
 			}
 
 			private set
@@ -66,6 +67,7 @@ namespace Outils.TConsole
 		public ConsoleApplication()
 		{
 			_pages = new Dictionary<Type, Page>();
+			Title = string.Empty;
 			History = new Stack<Page>();
 			NavigationHeader = true;
 		}
@@ -164,7 +166,7 @@ namespace Outils.TConsole
 			// Affiche l'en-tête de navigation ou le titre de l'appli
 			if (History.Count > 1 && NavigationHeader)
 			{
-				string header = null;
+				string header = string.Empty;
 				foreach (var title in History.Select((p) => p.Title).Reverse())
 					header += title + " > ";
 				header = header.Remove(header.Length - 3);

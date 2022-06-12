@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Reflection;
 using System.Text;
 
-namespace Outils.TConsole
+namespace ConsoleAppTools.TConsole
 {
     /// <summary>
     /// Classe permettant d'afficher dans la console des données
@@ -40,10 +40,10 @@ namespace Outils.TConsole
 			List<int> visiblePropIndex = new List<int>();
 			for (int p = 0; p < props.Length; p++)
 			{
-				var att = props[p].GetCustomAttribute<DisplayAttribute>();
+				DisplayAttribute att = props[p].GetCustomAttribute<DisplayAttribute>();
 				
 				// Si la propriété doit être affichée, on mémorise son indice
-				if (att == null || att.ShortName.ToLower() != "none")
+				if (att == null || att.ShortName?.ToLower() != "none")
 					visiblePropIndex.Add(p);
 			}
 
@@ -53,13 +53,13 @@ namespace Outils.TConsole
 				//  ou de la valeur de son attribut Display
 				// [Display(ShortName="None")] sur une propriété indique de ne pas afficher la propriété
 				string label = string.Empty;
-				var att = props[visiblePropIndex[i]].GetCustomAttribute<DisplayAttribute>();
+				DisplayAttribute att = props[visiblePropIndex[i]].GetCustomAttribute<DisplayAttribute>();
 				if (att == null)
 					label = props[visiblePropIndex[i]].Name;
-				else if (att.ShortName.ToLower() != "none")
-					label = att.ShortName;
+				else if (att.ShortName?.ToLower() != "none")
+					label = att.ShortName??string.Empty;
 
-				card.Rows.Add(label, props[visiblePropIndex[i]].GetValue(item)?.ToString());
+				card.Rows.Add(label, props[visiblePropIndex[i]].GetValue(item)?.ToString()??string.Empty);
 			}
 
 			return card;
@@ -70,7 +70,7 @@ namespace Outils.TConsole
 		/// </summary>
 		/// <param name="cardName">Libellé qui sera affiché au-dessus de la fiche</param>
 		/// <param name="displayLabels">Indique si on doit afficher les libellés des lignes (faux par défaut)</param>
-		public void Display(string cardName = null, bool displayLabels = false)
+		public void Display(string cardName = "", bool displayLabels = false)
         {
 			// Si un libellé a été défini pour la fiche, on l'affiche
 			if (cardName != null)
