@@ -10,22 +10,20 @@ namespace TestConsole
 {
 	public class PageTestAccueil : MenuPage
 	{
-		public PageTestAccueil() : base("Accueil", false)
+		public PageTestAccueil(string title, bool addDefaultOptions = true) : base(title, addDefaultOptions)
 		{
-			Menu.AddOption("0", "Quitter l'application",
-				() => Environment.Exit(0));
-			Menu.AddOption("1", "Test Menus",
-				() => TestApp.App.NavigateTo(typeof(PageTestMenus)));
-			Menu.AddOption("2", "Test tableaux",
-				() => TestApp.App.NavigateTo(typeof(PageTestTableaux)));
+			Menu.AddOption("0", "Quitter l'application", () => Environment.Exit(0));
+			Menu.AddOption("1", "Test menus", () => TestApp.App.NavigateTo(typeof(PageTestMenus)));
+			Menu.AddOption("2", "Test tableaux", () => TestApp.App.NavigateTo(typeof(PageTestTableaux)));
+			Menu.AddOption("3", "Test saisies", () => TestApp.App.NavigateTo(typeof(PageTestSaisies)));
 		}
 	}
 
 	public class PageTestMenus : MenuPage
 	{
-		public PageTestMenus() : base("Tests des menus")
+		public PageTestMenus(string title, bool addDefaultOptions = true) : base(title, addDefaultOptions)
 		{
-			Menu.AddOption("1", "Liste des produits", 
+			Menu.AddOption("1", "Liste des produits",
 					() => Console.WriteLine("Affichage de la liste des produits...\n"));
 			Menu.AddOption("2", "Nouveau produit",
 					() => Console.WriteLine("Saisie d'un nouveau produit...\n"));
@@ -36,7 +34,7 @@ namespace TestConsole
 
 	public class PageTestTableaux : Page
 	{
-		public PageTestTableaux() : base("Test des tableaux")
+		public PageTestTableaux(string title) : base(title)
 		{
 		}
 
@@ -49,11 +47,11 @@ namespace TestConsole
 			Console.WriteLine("Format par défaut (Markdown):\n");
 			table.Display();
 
-			Console.WriteLine("Format Alternative:\n");
+			Console.WriteLine("Format alternatif:\n");
 			table.Display(format: Formats.Alternative);
 			Console.WriteLine();
 
-			Console.WriteLine("Format Minimal + compteur d'items:\n");
+			Console.WriteLine("Format minimal + compteur d'items:\n");
 			table.Display("trucs", Formats.Minimal);
 			Console.WriteLine();
 
@@ -71,6 +69,38 @@ namespace TestConsole
 
 			decimal[] tabPrix = { 9.99m, 12.80m, 15.20m, 19.50m, 25.25m };
 			ConsoleTable.From(tabPrix, "Prix (€)").Display();
+
+			while (Input.ReadKey("Appuyer sur Echap pour revenir au menu").Key != ConsoleKey.Escape);
+			TestApp.App.NavigateBack();
+		}
+	}
+
+	public class PageTestSaisies : Page
+	{
+		public PageTestSaisies(string title) : base(title)
+		{
+		}
+
+		public override void Display()
+		{
+			bool male = Input.ReadBool("Etes-vous un homme (O/N) ?");
+			string name = Input.ReadString("Saisissez votre prénom", 2, 50, "Pirilic");
+
+			Output.WriteLine(ConsoleColor.DarkGreen, "Bonjour " + (male ? "Mr " : "Mme ") + name);
+			Console.WriteLine();
+
+			DateTime birthDate = Input.ReadDate("Saisissez votre date de naissance (format jj/mm/aaaa)", new DateTime(1900,1,1), DateTime.Today, new DateTime(1976, 12, 6));
+			Output.WriteLine(ConsoleColor.DarkGreen, $"Vous avez donc {DateTime.Today.Year - birthDate.Year} ans");
+
+			long num = Input.ReadInteger("Combien avez-vous de doigts ?", 0,10, 10);
+
+			decimal price = Input.ReadDecimal("Quel est votre salaire ?", 0m, 10000000m);
+
+			string resp = Input.ReadExistingPath("Saisissez un chemin de dossier", true, @"D:\csegu\Dropbox\Dev\Langages\CSharp\site-C#\cours");
+			resp = Input.ReadExistingPath("Saisissez un chemin de fichier", false, @"D:\csegu\Temp\MD\Cours_C#.md");
+
+			while (Input.ReadKey("Appuyer sur Echap pour revenir au menu").Key != ConsoleKey.Escape) ;
+			TestApp.App.NavigateBack();
 		}
 	}
 

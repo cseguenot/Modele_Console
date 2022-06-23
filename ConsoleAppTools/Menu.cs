@@ -4,25 +4,25 @@ using System.Linq;
 
 namespace ConsoleAppTools.TConsole
 {
-    /// <summary>
-    /// Modélise un menu à afficher dans la console
-    /// </summary>
-    public class Menu
+	/// <summary>
+	/// Modélise un menu à afficher dans la console
+	/// </summary>
+	public class Menu
 	{
 		private IDictionary<string, Option> _options;
 
-        /// <summary>
-        /// Dictionnaire des entrée de menu (en lecture seule)
-        /// </summary>
-        public IReadOnlyDictionary<string, Option> Options
-        {
-            get { return new System.Collections.ObjectModel.ReadOnlyDictionary<string, Option>(_options); }
-        }
+		/// <summary>
+		/// Dictionnaire des entrée de menu (en lecture seule)
+		/// </summary>
+		public IReadOnlyDictionary<string, Option> Options
+		{
+			get { return new System.Collections.ObjectModel.ReadOnlyDictionary<string, Option>(_options); }
+		}
 
-        /// <summary>
-        /// Constructeur
-        /// </summary>
-        public Menu()
+		/// <summary>
+		/// Constructeur
+		/// </summary>
+		public Menu()
 		{
 			_options = new Dictionary<string, Option>();
 		}
@@ -32,23 +32,22 @@ namespace ConsoleAppTools.TConsole
 		/// </summary>
 		public void Prompt()
 		{
-			string choice = string.Empty;
+				// Affichage du menu
+			foreach (var kvp in _options)
+				Console.WriteLine(kvp.Value.ToString());
+
+			// Lecture du choix
+			Console.Write("Choix : ");
+			string choice;
 			do
 			{
-				// Affichage du menu
-				foreach (var kvp in _options)
-					Console.WriteLine(kvp.Value.ToString());
-
-				// Lecture du choix
-				do
-					choice = Input.Read<string>("Choix");
-				while (!_options.Keys.Contains(choice));
-
-				// Exécution du traitement associé au menu
-				Console.WriteLine();
-				_options[choice].Callback();
+				choice = Console.ReadKey(true).KeyChar.ToString();
 			}
-			while (choice != "s" && choice != "a" && choice != "p");
+			while (!_options.Keys.Contains(choice));
+
+			// Exécution du traitement associé au menu
+			Console.WriteLine();
+			_options[choice].Callback();
 		}
 
 		/// <summary>

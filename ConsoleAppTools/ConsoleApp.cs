@@ -91,7 +91,8 @@ namespace ConsoleAppTools.TConsole
 			{
 				if (Debugger.IsAttached)
 				{
-					Input.Read<string>("Press [Enter] to exit");
+					Console.WriteLine("Appuyez sur une touche pour sortir");
+					Console.ReadKey();
 				}
 			}
 		}

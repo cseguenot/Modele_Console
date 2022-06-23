@@ -34,7 +34,13 @@ Modélise une entrée de menu, avec un identifiant, un libellé et une action à
 
 Classes statiques qui offrent quelques méthodes pour faciliter la validation de la saisie utilisateur, et l’affichage avec des couleurs et chaînes de formats.
 
-La méthode générique `Read` demande la saisie d'une donnée du type T. Si la chaîne saisie ne peut pas être convertie dans ce type, un message d'erreur est affiché. On peut spécifier une valeur par défaut à afficher, avant la saisie de l’utilisateur. Ceci est utile par exemple lorsqu’on propose à l’utilisateur de modifier une valeur existante.
+La saisie de chaîne n'est obligatoire que si on spécifie une longueur min > 0
+La saisie de tous les autres types de valeurs (nombres, booléens...) est obligatoire (l'utilisateur doit saisir une valeur valide).
+La saisie de chemin de fichier ou dossier est également obligatoire.
+
+Pour rendre une saisie optionnelle, il faut donc demander avant à l'utilisateur s'il veut saisir une valeur.
+
+On peut spécifier une valeur par défaut à afficher après l'invite. L'utilisateur peut la confirmer en appuyant sur Entrée ou saisir une autre valeur.
 
 ## ConsoleCard
 
