@@ -19,7 +19,7 @@ namespace ConsoleAppTools.TConsole
 		/// <summary>
 		/// Obtient ou définit le titre affiché dans la barre de titre de la console 
 		/// </summary>
-		public string Title { get; set; }
+		public string Title { get; }
 
 		/// <summary>
 		/// Obtient la page courante (la dernière de l'historique)
@@ -64,10 +64,11 @@ namespace ConsoleAppTools.TConsole
 		#endregion
 
 		// Constructeur
-		public ConsoleApplication()
+		public ConsoleApplication(string title = "")
 		{
 			_pages = new Dictionary<Type, Page>();
-			Title = string.Empty;
+			Title = title;
+			if (title.Length > 0) Console.Title = title;
 			History = new Stack<Page>();
 			NavigationHeader = true;
 		}
@@ -80,7 +81,6 @@ namespace ConsoleAppTools.TConsole
 		{
 			try
 			{
-				Console.Title = Title;
 				DisplayPage(CurrentPage);
 			}
 			catch (Exception e)

@@ -12,8 +12,6 @@ using TestConsole;
  * 
  */
 
-TestApp.App.Title = "Appli de test";
-
 // Ajout des pages
 Page pageAccueil = new PageTestAccueil("Accueil");
 TestApp.App.AddPage(pageAccueil);

@@ -27,12 +27,15 @@ namespace ConsoleAppTools.TConsole
 			// Si une VPD est renseignée
 			if (!string.IsNullOrEmpty(defaultValue))
 			{
-				if (defaultValue.Length < minLength || defaultValue.Length > maxLength)
-					throw new ArgumentOutOfRangeException("La valeur par défaut ne respecte pas les longueurs min et max spécifiées");
-
 				Console.WriteLine($"{prompt} : {defaultValue}");
 				Console.WriteLine(CONFIRM_DEFAULT);
-				if (Console.ReadKey(true).Key == ConsoleKey.Enter) return defaultValue;
+				if (Console.ReadKey(true).Key == ConsoleKey.Enter)
+				{
+					if (defaultValue.Length >= minLength && defaultValue.Length <= maxLength)
+						return defaultValue;
+					else
+						Output.WriteLine(ConsoleColor.Red, $"La valeur par défaut {defaultValue} n'a pas une longeur comprise entre {minLength} et {maxLength}...");
+				}
 			}
 
 			bool correct = false;
@@ -61,12 +64,15 @@ namespace ConsoleAppTools.TConsole
 			// Si une VPD est renseignée
 			if (defaultValue.HasValue)
 			{
-				if (defaultValue.Value < min || defaultValue.Value > max)
-					throw new ArgumentOutOfRangeException("La valeur par défaut ne respecte pas les valeurs min et max spécifiées");
-
 				Console.WriteLine($"{prompt} : {defaultValue}");
 				Console.WriteLine(CONFIRM_DEFAULT);
-				if (Console.ReadKey(true).Key == ConsoleKey.Enter) return defaultValue.Value;
+				if (Console.ReadKey(true).Key == ConsoleKey.Enter)
+				{
+					if (defaultValue.Value >= min && defaultValue.Value <= max)
+						return defaultValue.Value;
+					else
+						Output.WriteLine(ConsoleColor.Red, $"La valeur par défaut {defaultValue} n'est pas comprise entre {min} et {max}...");
+				}
 			}
 
 			int value;
@@ -91,12 +97,15 @@ namespace ConsoleAppTools.TConsole
 			// Si une VPD est renseignée
 			if (defaultValue.HasValue)
 			{
-				if (defaultValue.Value < min || defaultValue.Value > max)
-					throw new ArgumentOutOfRangeException("La valeur par défaut ne respecte pas les valeurs min et max spécifiées");
-
 				Console.WriteLine($"{prompt} : {defaultValue}");
 				Console.WriteLine(CONFIRM_DEFAULT);
-				if (Console.ReadKey(true).Key == ConsoleKey.Enter) return defaultValue.Value;
+				if (Console.ReadKey(true).Key == ConsoleKey.Enter)
+				{
+					if (defaultValue.Value >= min && defaultValue.Value <= max)
+						return defaultValue.Value;
+					else
+						Output.WriteLine(ConsoleColor.Red, $"La valeur par défaut {defaultValue} n'est pas comprise entre {min} et {max}...");
+				}
 			}
 
 			decimal value;
@@ -191,12 +200,15 @@ namespace ConsoleAppTools.TConsole
 			// Si une VPD est renseignée
 			if (defaultValue.HasValue)
 			{
-				if (defaultValue.Value < min || defaultValue.Value > max)
-					throw new ArgumentOutOfRangeException("La valeur par défaut ne respecte pas les valeurs min et max spécifiées");
-
 				Console.WriteLine($"{prompt} : {defaultValue:d}");
-				Console.WriteLine("Appuyez [Entrée] pour confirmer cette valeur, [Echap] pour sasir une autre valeur.");
-				if (Console.ReadKey(true).Key == ConsoleKey.Enter) return defaultValue.Value;
+				Console.WriteLine(CONFIRM_DEFAULT);
+				if (Console.ReadKey(true).Key == ConsoleKey.Enter)
+				{
+					if (defaultValue.Value >= min && defaultValue.Value <= max)
+						return defaultValue.Value;
+					else
+						Output.WriteLine(ConsoleColor.Red, $"La valeur par défaut {defaultValue} n'est pas comprise entre {min} et {max}...");
+				}
 			}
 
 			bool correct = false;
@@ -226,12 +238,15 @@ namespace ConsoleAppTools.TConsole
 			// Si une VPD est renseignée
 			if (!string.IsNullOrEmpty(defaultValue))
 			{
-				if ((!isFolder && !File.Exists(defaultValue)) || (isFolder && !Directory.Exists(defaultValue)))
-					throw new ArgumentOutOfRangeException("La chemin par défaut ne correspond pas à un fichier ou dossier existant");
-
 				Console.WriteLine($"{prompt} : {defaultValue}");
 				Console.WriteLine(CONFIRM_DEFAULT);
-				if (Console.ReadKey(true).Key == ConsoleKey.Enter) return defaultValue;
+				if (Console.ReadKey(true).Key == ConsoleKey.Enter)
+				{
+					if (!isFolder && File.Exists(defaultValue) || isFolder && Directory.Exists(defaultValue))
+						return defaultValue;
+					else
+						Output.WriteLine(ConsoleColor.Red, $"Le chemin par défaut ({defaultValue}) ne correspond à aucun fichier ou dossier existant...");
+				}
 			}
 
 			string path = string.Empty;

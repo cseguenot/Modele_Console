@@ -6,11 +6,11 @@
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <Authors>Cyril Seguenot</Authors>
     <Company>developpeur-pro</Company>
-    <Description>Outils pour applications console : création de pages et menus, contraintes de saisies, affichage d'objets sous forme de cartes ou tableaux</Description>
+    <Description>Outils pour applications console : création de pages et menus, contrôles de saisies, affichage d'objets sous forme de cartes ou tableaux</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <RepositoryUrl>https://github.com/developpeur-pro/console-app-tools</RepositoryUrl>
-    <PackageReleaseNotes>Modification et ajout de méthodes de validation de saisie</PackageReleaseNotes>
-    <Version>1.1.3</Version>
+    <PackageReleaseNotes></PackageReleaseNotes>
+    <Version>1.2.0</Version>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">

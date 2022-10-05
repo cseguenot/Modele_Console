@@ -12,7 +12,7 @@ namespace TestConsole
 		public static readonly TestApp App = new TestApp();
 
 		// Constructeur
-		public TestApp()
+		public TestApp() : base("Appli de test")
 		{
 			// Définition des options de menu à ajouter dans tous les menus de pages
 			MenuPage.DefaultOptions.Add(

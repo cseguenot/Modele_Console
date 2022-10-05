@@ -2,7 +2,7 @@
 
 Fournit des outils pour applications console.
 
-![Diagramme de classes](TConsole.png)
+![Diagramme de classes](ConsoleAppTools.png)
 
 ## ConsoleApplication
 
@@ -32,7 +32,7 @@ Modélise une entrée de menu, avec un identifiant, un libellé et une action à
 
 ## Input et Output
 
-Classes statiques qui offrent quelques méthodes pour faciliter la validation de la saisie utilisateur, et l’affichage avec des couleurs et chaînes de formats.
+Classes statiques qui offrent des méthodes pour faciliter la validation de la saisie utilisateur et l’affichage avec des couleurs et chaînes de formats.
 
 La saisie de chaîne n'est obligatoire que si on spécifie une longueur min > 0
 La saisie de tous les autres types de valeurs (nombres, booléens...) est obligatoire (l'utilisateur doit saisir une valeur valide).

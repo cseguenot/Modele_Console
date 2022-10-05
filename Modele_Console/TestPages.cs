@@ -92,7 +92,7 @@ namespace TestConsole
 			DateTime birthDate = Input.ReadDate("Saisissez votre date de naissance (format jj/mm/aaaa)", new DateTime(1900,1,1), DateTime.Today, new DateTime(1976, 12, 6));
 			Output.WriteLine(ConsoleColor.DarkGreen, $"Vous avez donc {DateTime.Today.Year - birthDate.Year} ans");
 
-			long num = Input.ReadInteger("Combien avez-vous de doigts ?", 0,10, 10);
+			long num = Input.ReadInteger("Combien avez-vous de doigts ?", 0,10,12);
 
 			decimal price = Input.ReadDecimal("Quel est votre salaire ?", 0m, 10000000m);
 

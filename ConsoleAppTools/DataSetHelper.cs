@@ -52,7 +52,7 @@ namespace ConsoleAppTools
 		}
 
 		/// <summary>
-		/// Créer un élément de liste générique à partir d'une ligne de DataTable
+		/// Crée un élément de liste générique à partir d'une ligne de DataTable
 		/// </summary>
 		/// <typeparam name="T">type des éléments de la liste</typeparam>
 		/// <param name="row">ligne de la DataTable</param>
