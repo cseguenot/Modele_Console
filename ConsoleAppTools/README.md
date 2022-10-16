@@ -10,7 +10,9 @@ Classe abstraite qui modélise une application console avec des pages accessible
 
 ## Page 
 
-Classe abstraite qui modélise une page de l’application avec un titre, sans menu
+Classe abstraite qui modélise une page de l’application avec un titre, sans menu.
+
+L'objet application est injecté en dépendance dans son constructeur. Cela permet notamment de revenir au menu après exécution de la page.
 
 ## MenuPage
 

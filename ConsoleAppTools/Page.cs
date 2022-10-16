@@ -4,26 +4,37 @@ using System.Linq;
 
 namespace ConsoleAppTools.TConsole
 {
-    /// <summary>
-    /// Modélise une page d'application console
-    /// </summary>
-    public abstract class Page
+	/// <summary>
+	/// Modélise une page d'application console
+	/// </summary>
+	public abstract class Page
 	{
-        /// <summary>
-        /// Titre de la page
-        /// </summary>
-        public string Title { get; private set; }
+		/// <summary>
+		/// Titre de la page
+		/// </summary>
+		public string Title { get; }
 
-		// Constructeur
-		public Page(string title)
+		protected ConsoleApplication AppInstance { get; }
+
+		/// <summary>
+		/// Crée une nouvelle page avec un titre et reliée à l'application
+		/// </summary>
+		/// <param name="title">Titre de la page affiché automatiquement</param>
+		/// <param name="app">Application à laquelle la page appartient</param>
+		public Page(ConsoleApplication app, string title)
 		{
+			AppInstance = app;
 			Title = title;
 		}
 
 		/// <summary>
-		/// Affiche la page
+		/// Affiche la page et attend un appui sur Echap pour revenir au menu
 		/// </summary>
-		public abstract void Display();
+		public virtual void Run()
+		{
+			while (Input.ReadKey("Appuyer sur Echap pour revenir au menu").Key != ConsoleKey.Escape) ;
+			AppInstance.NavigateBack();
+		}
 	}
 
 	/// <summary>
@@ -52,7 +63,7 @@ namespace ConsoleAppTools.TConsole
 		/// <param name="title">Titre de la page</param>
 		/// <param name="addDefaultOptions">Indique si les entrées de menu par défaut
 		/// définies par la propriété DefaultOptions doivent être ajoutées</param>
-		public MenuPage(string title, bool addDefaultOptions=true) : base(title)
+		public MenuPage(ConsoleApplication app, string title, bool addDefaultOptions = true) : base(app, title)
 		{
 			Menu = new Menu();
 			if (addDefaultOptions)
@@ -65,7 +76,7 @@ namespace ConsoleAppTools.TConsole
 		/// <summary>
 		/// Affiche la page
 		/// </summary>
-		public override void Display()
+		public override void Run()
 		{
 			// Affichage du menu
 			Menu.Prompt();

@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ClassDiagram MajorVersion="1" MinorVersion="1" MembersFormat="NameAndType">
-  <Comment CommentText="ConsoleAppTools&#xD;&#xA;v1.2.0&#xD;&#xA;MAJ : 05/10/2022">
-    <Position X="0.594" Y="4.312" Height="0.646" Width="1.783" />
+  <Comment CommentText="ConsoleAppTools&#xD;&#xA;MAJ : 16/10/2022">
+    <Position X="0.594" Y="4.312" Height="0.521" Width="1.783" />
   </Comment>
   <Class Name="ConsoleAppTools.TConsole.ConsoleApplication">
     <Position X="0.5" Y="0.5" Width="2.75" />
@@ -40,7 +40,7 @@
     </TypeIdentifier>
   </Class>
   <Class Name="ConsoleAppTools.TConsole.Menu">
-    <Position X="6" Y="0.5" Width="3.25" />
+    <Position X="6.5" Y="0.5" Width="3.25" />
     <Members>
       <Field Name="_options" Hidden="true" />
     </Members>
@@ -64,19 +64,25 @@
     </TypeIdentifier>
   </Class>
   <Class Name="ConsoleAppTools.TConsole.Page">
-    <Position X="3.75" Y="0.5" Width="1.5" />
+    <Position X="3.75" Y="0.5" Width="2.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAEAAAAAAAQAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <HashCode>AAAAAAAAAAAAAEAAAAAAAAAAIAAAAAAAAAAAAAAAAAI=</HashCode>
       <FileName>Page.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="ConsoleAppTools.TConsole.MenuPage">
-    <Position X="3.75" Y="3" Width="2.25" />
+    <Position X="3.75" Y="3" Width="2.5" />
     <Members>
       <Method Name="MenuPage" Hidden="true" />
     </Members>
+    <InheritanceLine Type="ConsoleAppTools.TConsole.Page" FixedToPoint="true">
+      <Path>
+        <Point X="5" Y="2.44" />
+        <Point X="5" Y="3" />
+      </Path>
+    </InheritanceLine>
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAAAAAAAAAQAAAAAIAAAAAAAAAABAAAA=</HashCode>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAABAAAI=</HashCode>
       <FileName>Page.cs</FileName>
     </TypeIdentifier>
   </Class>

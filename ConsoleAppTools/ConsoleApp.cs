@@ -180,7 +180,7 @@ namespace ConsoleAppTools.TConsole
 			Console.WriteLine("---");
 
 			// Affiche la page, avec son menu éventuel
-			page.Display();
+			page.Run();
 		}
 	}
 }

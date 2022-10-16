@@ -10,7 +10,7 @@ namespace TestConsole
 {
 	public class PageTestAccueil : MenuPage
 	{
-		public PageTestAccueil(string title, bool addDefaultOptions = true) : base(title, addDefaultOptions)
+		public PageTestAccueil(ConsoleApplication app, string title, bool addDefaultOptions = true) : base(app, title, addDefaultOptions)
 		{
 			Menu.AddOption("0", "Quitter l'application", () => Environment.Exit(0));
 			Menu.AddOption("1", "Test menus", () => TestApp.App.NavigateTo(typeof(PageTestMenus)));
@@ -21,7 +21,7 @@ namespace TestConsole
 
 	public class PageTestMenus : MenuPage
 	{
-		public PageTestMenus(string title, bool addDefaultOptions = true) : base(title, addDefaultOptions)
+		public PageTestMenus(ConsoleApplication app, string title, bool addDefaultOptions = true) : base(app, title, addDefaultOptions)
 		{
 			Menu.AddOption("1", "Liste des produits",
 					() => Console.WriteLine("Affichage de la liste des produits...\n"));
@@ -34,11 +34,11 @@ namespace TestConsole
 
 	public class PageTestTableaux : Page
 	{
-		public PageTestTableaux(string title) : base(title)
+		public PageTestTableaux(ConsoleApplication app, string title) : base(app, title)
 		{
 		}
 
-		public override void Display()
+		public override void Run()
 		{
 			var table = new ConsoleTable("Col1", "Col2", "Col3");
 			table.AddRow(1, 2, 3)
@@ -70,18 +70,17 @@ namespace TestConsole
 			decimal[] tabPrix = { 9.99m, 12.80m, 15.20m, 19.50m, 25.25m };
 			ConsoleTable.From(tabPrix, "Prix (€)").Display();
 
-			while (Input.ReadKey("Appuyer sur Echap pour revenir au menu").Key != ConsoleKey.Escape);
-			TestApp.App.NavigateBack();
+			base.Run();
 		}
 	}
 
 	public class PageTestSaisies : Page
 	{
-		public PageTestSaisies(string title) : base(title)
+		public PageTestSaisies(ConsoleApplication app, string title) : base(app, title)
 		{
 		}
 
-		public override void Display()
+		public override void Run()
 		{
 			bool male = Input.ReadBool("Etes-vous un homme (O/N) ?");
 			string name = Input.ReadString("Saisissez votre prénom", 2, 50, "Pirilic");
@@ -94,13 +93,12 @@ namespace TestConsole
 
 			long num = Input.ReadInteger("Combien avez-vous de doigts ?", 0,10,12);
 
-			decimal price = Input.ReadDecimal("Quel est votre salaire ?", 0m, 10000000m);
+			decimal price = Input.ReadDecimal("Quel est votre salaire ?", 0m, 100000m);
 
 			string resp = Input.ReadExistingPath("Saisissez un chemin de dossier", true, @"D:\csegu\Dropbox\Dev\Langages\CSharp\site-C#\cours");
 			resp = Input.ReadExistingPath("Saisissez un chemin de fichier", false, @"D:\csegu\Temp\MD\Cours_C#.md");
 
-			while (Input.ReadKey("Appuyer sur Echap pour revenir au menu").Key != ConsoleKey.Escape) ;
-			TestApp.App.NavigateBack();
+			base.Run();
 		}
 	}
 

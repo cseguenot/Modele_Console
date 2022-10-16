@@ -12,14 +12,19 @@ using TestConsole;
  * 
  */
 
+// Modif des couleurs de fond et de police par défaut
+Console.BackgroundColor = ConsoleColor.White;
+Console.ForegroundColor = ConsoleColor.Black;
+
+ConsoleApplication app = TestApp.App;
+
 // Ajout des pages
-Page pageAccueil = new PageTestAccueil("Accueil");
-TestApp.App.AddPage(pageAccueil);
-TestApp.App.AddPage(new PageTestMenus("Test des menus"));
-TestApp.App.AddPage(new PageTestTableaux("Test des tableaux"));
-TestApp.App.AddPage(new PageTestSaisies("Test des saisies"));
+Page pageAccueil = new PageTestAccueil(app, "Accueil");
+app.AddPage(pageAccueil);
+app.AddPage(new PageTestMenus(app, "Test des menus"));
+app.AddPage(new PageTestTableaux(app, "Test des tableaux"));
+app.AddPage(new PageTestSaisies(app, "Test des saisies"));
 
 // Affichage de la page d'accueil
-TestApp.App.NavigateTo(pageAccueil);
-TestApp.App.Run();
-
+app.NavigateTo(pageAccueil);
+app.Run();
