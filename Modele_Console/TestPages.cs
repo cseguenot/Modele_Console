@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Net.WebSockets;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -97,6 +98,26 @@ namespace TestConsole
 
 			string resp = Input.ReadExistingPath("Saisissez un chemin de dossier", true, @"D:\csegu\Dropbox\Dev\Langages\CSharp\site-C#\cours");
 			resp = Input.ReadExistingPath("Saisissez un chemin de fichier", false, @"D:\csegu\Temp\MD\Cours_C#.md");
+
+			Console.WriteLine();
+			Console.WriteLine("Boissons disponibles :");
+			string[] boissons = { "Sirop", "Café", "Chocolat", "Thé" };
+			for (int i = 0; i < boissons.Length; i++)
+				Console.WriteLine($"{i+1} : {boissons[i]}");
+			
+			List<int> choix = Input.ReadChoices("Vos choix séparés par des virgules", Enumerable.Range(1, 4), true);
+			Console.Write("Vous avez choisis : ");
+			for (int i = 0; i < choix.Count; i++) Console.Write(boissons[choix[i]-1] + ", ");
+			Console.WriteLine();
+
+			Console.WriteLine();
+			Console.WriteLine("Boissons disponibles :");
+			for (int c = 0; c < boissons.Length; c++)
+				Console.WriteLine($"{(char)(c+97)} : {boissons[c]}");
+
+			List<char> choixLettre = Input.ReadChoices("Votre choix", new char[] { 'a', 'b', 'c', 'd' });
+			Console.Write($"Vous avez choisis : {boissons[(int)(choixLettre.FirstOrDefault()-97)]}");
+			Console.WriteLine();
 
 			base.Run();
 		}

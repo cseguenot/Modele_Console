@@ -1,5 +1,8 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace ConsoleAppTools.TConsole
 {
@@ -20,7 +23,7 @@ namespace ConsoleAppTools.TConsole
 		}
 
 		/// <summary>
-		/// Demande la saisie d'une chaîne de longeur comprise dans un intervalle
+		/// Demande la saisie d'une chaîne dont la longueur est comprise dans un intervalle
 		/// </summary>
 		public static string ReadString(string prompt, int minLength, int maxLength, string? defaultValue = null)
 		{
@@ -270,6 +273,8 @@ namespace ConsoleAppTools.TConsole
 
 		/// <summary>
 		/// Demande la saisie d'un Guid
+		/// <param name="prompt">Message d'invite</param>
+		/// <param name="defaultValue"></param>
 		/// </summary>
 		public static Guid ReadGuid(string prompt, Guid? defaultValue = null)
 		{
@@ -291,6 +296,63 @@ namespace ConsoleAppTools.TConsole
 			} while (!correct);
 
 			return value;
+		}
+
+		/// <summary>
+		/// Demande le choix d'une ou plusieurs valeurs parmi une liste
+		/// </summary>
+		/// <typeparam name="T">Type des éléments constituant la liste</typeparam>
+		/// <param name="prompt">Message d'invite</param>
+		/// <param name="options">Liste des choix possibles</param>
+		/// <param name="multiple">Autoriser ou non un choix multiple (valeurs séparées par des virgules)</param>
+		/// <returns>Liste des valeurs choisies sans doublons</returns>
+		public static List<T> ReadChoices<T>(string prompt, IEnumerable<T> options, bool multiple = false) where T : IComparable<T>
+		{
+			string[] sChoices;
+			List<T> tChoices = new List<T>();
+			bool correct;
+			do
+			{
+				correct = true;
+				Console.Write(prompt + " : ");
+				string resp = Console.ReadLine().Replace(" ", "").Replace("\t", "");
+
+				sChoices = multiple ? resp.Split(',', StringSplitOptions.RemoveEmptyEntries) : new string[] { resp };
+
+				if (!sChoices.Any())
+				{
+					correct = false;
+					Output.WriteLine(ConsoleColor.Red, "Vous devez saisir au moins une valeur");
+				}
+
+				foreach (string s in sChoices)
+				{
+					try
+					{
+						// On convertit le choix dans le bon type...
+						T choice = (T)Convert.ChangeType(s, typeof(T));
+
+						//... et on vérifie qu'il est dans la liste
+						if (!options.Contains<T>(choice))
+						{
+							correct = false;
+							Output.WriteLine(ConsoleColor.Red, $"Le choix {s} ne fait pas partie de la liste");
+						}
+						else
+						{
+							// Si tout est OK, on ajoute ce choix à la liste typée
+							tChoices.Add(choice);
+						}
+					}
+					catch (FormatException)
+					{
+						correct = false;
+						Output.WriteLine(ConsoleColor.Red, $"Le choix {s} n'est pas valide");
+					}
+				}
+			} while (!correct);
+
+			return tChoices.Distinct().ToList<T>();
 		}
 	}
 }
