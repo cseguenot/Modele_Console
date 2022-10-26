@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using System.Xml;
 
 namespace ConsoleAppTools.TConsole
 {
@@ -298,23 +299,49 @@ namespace ConsoleAppTools.TConsole
 			return value;
 		}
 
+
+		/// <summary>
+		/// Demande le choix d'une valeur parmi une liste
+		/// </summary>
+		/// <typeparam name="T">Type des éléments constituant la liste</typeparam>
+		/// <param name="prompt">Message d'invite</param>
+		/// <param name="options">Liste des choix possibles</param>
+		/// <param name="objects">Liste des objets associés aux options. Chaque objet est affiché en appelant sa méthode ToString</param>/// 
+		/// <returns>Valeur choisie</returns>
+		public static T ReadChoice<T>(string prompt, IEnumerable<T> options, IEnumerable<object> objects) where T : IComparable<T>
+		{
+			return ReadChoices(prompt, options, objects, false).FirstOrDefault();
+		}
+
 		/// <summary>
 		/// Demande le choix d'une ou plusieurs valeurs parmi une liste
 		/// </summary>
 		/// <typeparam name="T">Type des éléments constituant la liste</typeparam>
 		/// <param name="prompt">Message d'invite</param>
-		/// <param name="options">Liste des choix possibles</param>
+		/// <param name="options">Liste des options possibles</param>
+		/// <param name="objects">Liste des objets associés aux options. Chaque objet est affiché en appelant sa méthode ToString</param>
 		/// <param name="multiple">Autoriser ou non un choix multiple (valeurs séparées par des virgules)</param>
 		/// <returns>Liste des valeurs choisies sans doublons</returns>
-		public static List<T> ReadChoices<T>(string prompt, IEnumerable<T> options, bool multiple = false) where T : IComparable<T>
+		public static List<T> ReadChoices<T>(string prompt, IEnumerable<T> options, IEnumerable<object> objects, bool multiple = true) where T : IComparable<T>
 		{
+			// Affichage du message d'invite
+			Console.WriteLine(prompt);
+			Console.WriteLine();
+
+			// Affichage de la liste des valeurs possibles avec leurs libellés
+			List<string> labels = objects.Select(o => o.ToString()).ToList();
+			int i = 0;
+			foreach (T opt in options) Console.WriteLine($"{opt} : {labels[i++]}");
+			Console.WriteLine();
+
+			// Récupération du ou des choix
 			string[] sChoices;
 			List<T> tChoices = new List<T>();
 			bool correct;
 			do
 			{
 				correct = true;
-				Console.Write(prompt + " : ");
+				Console.Write(multiple ? "Vos choix séparés par des virgules : " : "Votre choix : ");			
 				string resp = Console.ReadLine().Replace(" ", "").Replace("\t", "");
 
 				sChoices = multiple ? resp.Split(',', StringSplitOptions.RemoveEmptyEntries) : new string[] { resp };

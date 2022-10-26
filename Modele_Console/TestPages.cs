@@ -92,36 +92,42 @@ namespace TestConsole
 			DateTime birthDate = Input.ReadDate("Saisissez votre date de naissance (format jj/mm/aaaa)", new DateTime(1900,1,1), DateTime.Today, new DateTime(1976, 12, 6));
 			Output.WriteLine(ConsoleColor.DarkGreen, $"Vous avez donc {DateTime.Today.Year - birthDate.Year} ans");
 
-			long num = Input.ReadInteger("Combien avez-vous de doigts ?", 0,10,12);
+			long num = Input.ReadInteger("Combien avez-vous de doigts ?", 0,10,10);
 
 			decimal price = Input.ReadDecimal("Quel est votre salaire ?", 0m, 100000m);
 
 			string resp = Input.ReadExistingPath("Saisissez un chemin de dossier", true, @"D:\csegu\Dropbox\Dev\Langages\CSharp\site-C#\cours");
-			resp = Input.ReadExistingPath("Saisissez un chemin de fichier", false, @"D:\csegu\Temp\MD\Cours_C#.md");
+			resp = Input.ReadExistingPath("Saisissez un chemin de fichier", false, @"D:\csegu\Dropbox\Dev\Langages\CSharp\site-C#\cours\home.md");
 
+			// Choix multiples parmi une liste
 			Console.WriteLine();
-			Console.WriteLine("Boissons disponibles :");
-			string[] boissons = { "Sirop", "Café", "Chocolat", "Thé" };
-			for (int i = 0; i < boissons.Length; i++)
-				Console.WriteLine($"{i+1} : {boissons[i]}");
+			string[] boissons = { "Sirop", "Café", "Chocolat", "Thé" };		
+			List<int> choix = Input.ReadChoices("Boissons disponibles :", Enumerable.Range(1, 4), boissons);
 			
-			List<int> choix = Input.ReadChoices("Vos choix séparés par des virgules", Enumerable.Range(1, 4), true);
-			Console.Write("Vous avez choisis : ");
+			Console.Write("Vous avez choisi : ");
 			for (int i = 0; i < choix.Count; i++) Console.Write(boissons[choix[i]-1] + ", ");
 			Console.WriteLine();
 
+			// Choix simple parmi un dictionnaire
 			Console.WriteLine();
-			Console.WriteLine("Boissons disponibles :");
-			for (int c = 0; c < boissons.Length; c++)
-				Console.WriteLine($"{(char)(c+97)} : {boissons[c]}");
+			Dictionary<char, string> boissons2 = new() { { 'a', "Sirop" }, { 'b', "Café" },{ 'c', "Chocolat" },{ 'd', "Thé" } };
+			char choixLettre = Input.ReadChoice("Boissons disponibles :", boissons2.Keys, boissons2.Values);
+			Console.Write($"Vous avez choisi du {boissons2[choixLettre]}");
+			Console.WriteLine();
 
-			List<char> choixLettre = Input.ReadChoices("Votre choix", new char[] { 'a', 'b', 'c', 'd' });
-			Console.Write($"Vous avez choisis : {boissons[(int)(choixLettre.FirstOrDefault()-97)]}");
+			// Choix simple parmi une énumération
+			// NB/ On est obligé de transtyper les valeurs d'enum en int car le type utilisé doit implémenter IComparable
+			Console.WriteLine();
+			ImageTypes choice = (ImageTypes)Input.ReadChoice("Quel type d'images voulez-vous afficher ?",
+						(int[])Enum.GetValues(typeof(ImageTypes)), Enum.GetNames(typeof(ImageTypes)));
+			Console.Write($"Vous avez choisi les images de type {choice}");
 			Console.WriteLine();
 
 			base.Run();
 		}
 	}
+
+	public enum ImageTypes { Jpeg, Png, Tiff, WebP }
 
 	public class Something
 	{
