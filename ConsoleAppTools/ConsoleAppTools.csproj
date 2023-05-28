@@ -5,7 +5,7 @@
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <Authors>Cyril Seguenot</Authors>
     <Company>developpeur-pro</Company>
-    <Description>Outils pour applications console : création de pages et menus, contrôles de saisies, affichage d'objets sous forme de cartes ou tableaux</Description>
+    <Description>Outils pour applications console : création de menus, contrôles de saisies, affichage d'objets sous forme de cartes ou tableaux</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <RepositoryUrl>https://github.com/developpeur-pro/console-app-tools</RepositoryUrl>
     <PackageReleaseNotes></PackageReleaseNotes>
