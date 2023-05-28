@@ -1,93 +1,49 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ClassDiagram MajorVersion="1" MinorVersion="1" MembersFormat="NameAndType">
-  <Comment CommentText="ConsoleAppTools&#xD;&#xA;MAJ : 16/10/2022">
-    <Position X="0.594" Y="4.312" Height="0.521" Width="1.783" />
-  </Comment>
-  <Class Name="ConsoleAppTools.TConsole.ConsoleApplication">
-    <Position X="0.5" Y="0.5" Width="2.75" />
-    <Members>
-      <Field Name="_pages" Hidden="true" />
-      <Method Name="DisplayPage" Hidden="true" />
-    </Members>
-    <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAMAAAACBAAAAAAAAoIAAAAADAQAAAAI=</HashCode>
-      <FileName>ConsoleApp.cs</FileName>
-    </TypeIdentifier>
-  </Class>
   <Class Name="ConsoleAppTools.TConsole.ConsoleCard">
-    <Position X="0.5" Y="8.25" Width="2.5" />
+    <Position X="0.5" Y="6" Width="2.5" />
     <TypeIdentifier>
       <HashCode>AgAAAAAAAAAAAEAAAAAAAQAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>ConsoleCard.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="ConsoleAppTools.TConsole.ConsoleTable">
-    <Position X="3.5" Y="7" Width="3.25" />
+    <Position X="3.5" Y="6" Width="3.25" />
     <TypeIdentifier>
       <HashCode>ggQAAAAAAAAAAEAEAAABAQAAAAgBAAAAEAAAAAgAAAA=</HashCode>
       <FileName>ConsoleTable.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="ConsoleAppTools.TConsole.Input">
-    <Position X="0.5" Y="5.5" Width="2.75" />
+    <Position X="0.5" Y="2.75" Width="2.75" />
     <Members>
       <Field Name="CONFIRM_DEFAULT" Hidden="true" />
       <Method Name="TestValue" Hidden="true" />
     </Members>
     <TypeIdentifier>
-      <HashCode>AAAAAAQAIAAAAFAAAAEAAQAAAAAAAwCAAAEAAAAAAAA=</HashCode>
+      <HashCode>AAAAAAQAIAAAAFAAAAUAAQAAAAAAAwCAAAEAAAAAIAA=</HashCode>
       <FileName>Input.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="ConsoleAppTools.TConsole.Menu">
-    <Position X="6.5" Y="0.5" Width="3.25" />
-    <Members>
-      <Field Name="_options" Hidden="true" />
-    </Members>
-    <TypeIdentifier>
-      <HashCode>AAAAAAAAAQAAAAAAAAAAACABAAAAAAAAAAAAAABAAAA=</HashCode>
-      <FileName>Menu.cs</FileName>
-    </TypeIdentifier>
-  </Class>
-  <Class Name="ConsoleAppTools.TConsole.Option">
-    <Position X="7" Y="3" Width="1.5" />
-    <TypeIdentifier>
-      <HashCode>AAACAAAAEAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAQAA=</HashCode>
-      <FileName>Menu.cs</FileName>
-    </TypeIdentifier>
-  </Class>
   <Class Name="ConsoleAppTools.TConsole.Output">
-    <Position X="3.75" Y="5.5" Width="2.5" />
+    <Position X="3.5" Y="2.75" Width="2.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Output.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="ConsoleAppTools.TConsole.Page">
-    <Position X="3.75" Y="0.5" Width="2.5" />
-    <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAEAAAAAAAAAAIAAAAAAAAAAAAAAAAAI=</HashCode>
-      <FileName>Page.cs</FileName>
-    </TypeIdentifier>
-  </Class>
   <Class Name="ConsoleAppTools.TConsole.MenuPage">
-    <Position X="3.75" Y="3" Width="2.5" />
+    <Position X="0.5" Y="0.5" Width="2.5" />
     <Members>
       <Method Name="MenuPage" Hidden="true" />
     </Members>
-    <InheritanceLine Type="ConsoleAppTools.TConsole.Page" FixedToPoint="true">
-      <Path>
-        <Point X="5" Y="2.44" />
-        <Point X="5" Y="3" />
-      </Path>
-    </InheritanceLine>
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAABAAAI=</HashCode>
-      <FileName>Page.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAQAAAAAIAAAAAAAAAAAAAAI=</HashCode>
+      <FileName>Menu.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="ConsoleAppTools.DataSetHelper">
-    <Position X="6.5" Y="5.5" Width="2.25" />
+    <Position X="3.5" Y="4.25" Width="2.25" />
     <Members>
       <Method Name="CreateItemFromRow" Hidden="true" />
     </Members>
@@ -97,7 +53,7 @@
     </TypeIdentifier>
   </Class>
   <Enum Name="ConsoleAppTools.TConsole.Formats">
-    <Position X="7" Y="8.25" Width="1.5" />
+    <Position X="1.5" Y="8.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>QAAAAABBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>ConsoleTable.cs</FileName>

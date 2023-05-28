@@ -23,7 +23,7 @@ namespace ConsoleAppTools.TConsole
 		/// <summary>
 		/// Lignes du tableau
 		/// </summary>
-		private IList<object[]> Rows { get; set; }
+		private IList<object?[]> Rows { get; set; }
 		#endregion
 
 		/// <summary>
@@ -31,7 +31,7 @@ namespace ConsoleAppTools.TConsole
 		/// </summary>
 		public ConsoleTable(params string[] columns)
 		{
-			Rows = new List<object[]>();
+			Rows = new List<object?[]>();
 			Columns = new List<object>(columns);
 		}
 
@@ -84,7 +84,7 @@ namespace ConsoleAppTools.TConsole
 				// Ajoute les lignes
 				foreach (var item in items)
 				{
-					object[] vals = new object[visibleColumnsIndex.Count];
+					object?[] vals = new object[visibleColumnsIndex.Count];
 					for (int i = 0; i < visibleColumnsIndex.Count; i++)
 						vals[i] = props[visibleColumnsIndex[i]].GetValue(item);
 
@@ -100,7 +100,7 @@ namespace ConsoleAppTools.TConsole
 		/// </summary>
 		/// <param name="values">tableau d'objets contenant les valeurs de la ligne</param>
 		/// <returns>Le tableau</returns>
-		public ConsoleTable AddRow(params object[] values)
+		public ConsoleTable AddRow(params object?[] values)
 		{
 			if (values == null)
 				throw new ArgumentNullException(nameof(values));
@@ -272,7 +272,7 @@ namespace ConsoleAppTools.TConsole
 				 .Select((t, i) => Rows.Select(x => x[i])
 					  .Union(Columns)
 					  .Where(x => x != null)
-					  .Select(x => x.ToString().Length).Max())
+					  .Select(x => x!.ToString()!.Length).Max())
 				 .ToList();
 			return columnLengths;
 		}

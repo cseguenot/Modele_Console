@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlTypes;
 using System.Linq;
 using System.Reflection;
 
@@ -38,14 +39,14 @@ namespace ConsoleAppTools
 		/// <typeparam name="T">type des éléments de la liste</typeparam>
 		/// <param name="table">table à convertir</param>
 		/// <returns></returns>
-		public static List<T> ToSimpleList<T>(this DataTable table) where T : IConvertible
+		public static List<T?> ToSimpleList<T>(this DataTable table) where T : IConvertible
 		{
-			List<T> result = new List<T>();
+			List<T?> result = new List<T?>();
 
 			foreach (DataRow row in table.Select("", "", DataViewRowState.CurrentRows))
 			{
-				var val = row.ItemArray[0];
-				result.Add((T)val);
+				object? val = row.ItemArray[0];
+				result.Add((T?)val);
 			}
 
 			return result;
@@ -65,11 +66,11 @@ namespace ConsoleAppTools
 			{
 				if (row.Table.Columns.Contains(property.Name))
 				{
-					var val = row[property.Name];
+					object val = row[property.Name];
 
 					if (property.PropertyType == typeof(DayOfWeek))
 					{
-						DayOfWeek day = (DayOfWeek)Enum.Parse(typeof(DayOfWeek), val.ToString());
+						Enum.TryParse(typeof(DayOfWeek), val.ToString(), false, out object? day);
 						property.SetValue(item, day, null);
 					}
 					else

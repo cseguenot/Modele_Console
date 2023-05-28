@@ -1,45 +1,46 @@
 ﻿using ConsoleAppTools.TConsole;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
-using System.Net.WebSockets;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace TestConsole
 {
-	public class PageTestAccueil : MenuPage
+	// Page d'accueil avec menu principal
+	public class PageTestAccueil
 	{
-		public PageTestAccueil(ConsoleApplication app, string title, bool addDefaultOptions = true) : base(app, title, addDefaultOptions)
+		public static void Run()
 		{
-			Menu.AddOption("0", "Quitter l'application", () => Environment.Exit(0));
-			Menu.AddOption("1", "Test menus", () => TestApp.App.NavigateTo(typeof(PageTestMenus)));
-			Menu.AddOption("2", "Test tableaux", () => TestApp.App.NavigateTo(typeof(PageTestTableaux)));
-			Menu.AddOption("3", "Test saisies", () => TestApp.App.NavigateTo(typeof(PageTestSaisies)));
+			List<(string lib, Action action)> mainMenu = new()
+			{
+				("Quitter l'application", () => Environment.Exit(0)),
+				("Test menus", PageTestMenus.Run),
+				("Test tableaux", PageTestTableaux.Run),
+				("Test saisies", PageTestSaisies.Run)
+			};
+
+			MenuPage page = new(mainMenu);
+			page.Run();
 		}
 	}
 
-	public class PageTestMenus : MenuPage
+	// Page de sous-menu avec retour possible au menu principal
+	public class PageTestMenus
 	{
-		public PageTestMenus(ConsoleApplication app, string title, bool addDefaultOptions = true) : base(app, title, addDefaultOptions)
+		public static void Run()
 		{
-			Menu.AddOption("1", "Liste des produits",
-					() => Console.WriteLine("Affichage de la liste des produits...\n"));
-			Menu.AddOption("2", "Nouveau produit",
-					() => Console.WriteLine("Saisie d'un nouveau produit...\n"));
-			Menu.AddOption("3", "Supprimer un produit",
-					() => Console.WriteLine("Choix du produit à supprimer...\n"));
+			List<(string lib, Action action)> menu = new()
+			{
+				("Revenir au menu principal", PageTestAccueil.Run),
+				("Liste des produits", () => Console.WriteLine("Affichage de la liste des produits...\n")),
+				("Nouveau produit", () => Console.WriteLine("Saisie d'un nouveau produit...\n")),
+				("Supprimer un produit", () => Console.WriteLine("Choix du produit à supprimer...\n"))
+			};
+
+			new MenuPage(menu).Run();
 		}
 	}
 
-	public class PageTestTableaux : Page
+	public class PageTestTableaux
 	{
-		public PageTestTableaux(ConsoleApplication app, string title) : base(app, title)
-		{
-		}
-
-		public override void Run()
+		public static void Run()
 		{
 			var table = new ConsoleTable("Col1", "Col2", "Col3");
 			table.AddRow(1, 2, 3)
@@ -70,18 +71,12 @@ namespace TestConsole
 
 			decimal[] tabPrix = { 9.99m, 12.80m, 15.20m, 19.50m, 25.25m };
 			ConsoleTable.From(tabPrix, "Prix (€)").Display();
-
-			base.Run();
 		}
 	}
 
-	public class PageTestSaisies : Page
+	public class PageTestSaisies
 	{
-		public PageTestSaisies(ConsoleApplication app, string title) : base(app, title)
-		{
-		}
-
-		public override void Run()
+		public static void Run()
 		{
 			bool male = Input.ReadBool("Etes-vous un homme (O/N) ?");
 			string name = Input.ReadString("Saisissez votre prénom", 2, 50, "Pirilic");
@@ -89,10 +84,10 @@ namespace TestConsole
 			Output.WriteLine(ConsoleColor.DarkGreen, "Bonjour " + (male ? "Mr " : "Mme ") + name);
 			Console.WriteLine();
 
-			DateTime birthDate = Input.ReadDate("Saisissez votre date de naissance (format jj/mm/aaaa)", new DateTime(1900,1,1), DateTime.Today, new DateTime(1976, 12, 6));
+			DateTime birthDate = Input.ReadDate("Saisissez votre date de naissance (format jj/mm/aaaa)", new DateTime(1900, 1, 1), DateTime.Today, new DateTime(1976, 12, 6));
 			Output.WriteLine(ConsoleColor.DarkGreen, $"Vous avez donc {DateTime.Today.Year - birthDate.Year} ans");
 
-			long num = Input.ReadInteger("Combien avez-vous de doigts ?", 0,10,10);
+			long num = Input.ReadInteger("Combien avez-vous de doigts ?", 0, 10, 10);
 
 			decimal price = Input.ReadDecimal("Quel est votre salaire ?", 0m, 100000m);
 
@@ -101,16 +96,16 @@ namespace TestConsole
 
 			// Choix multiples parmi une liste
 			Console.WriteLine();
-			string[] boissons = { "Sirop", "Café", "Chocolat", "Thé" };		
+			string[] boissons = { "Sirop", "Café", "Chocolat", "Thé" };
 			List<int> choix = Input.ReadChoices("Boissons disponibles :", Enumerable.Range(1, 4), boissons);
-			
+
 			Console.Write("Vous avez choisi : ");
-			for (int i = 0; i < choix.Count; i++) Console.Write(boissons[choix[i]-1] + ", ");
+			for (int i = 0; i < choix.Count; i++) Console.Write(boissons[choix[i] - 1] + ", ");
 			Console.WriteLine();
 
 			// Choix simple parmi un dictionnaire
 			Console.WriteLine();
-			Dictionary<char, string> boissons2 = new() { { 'a', "Sirop" }, { 'b', "Café" },{ 'c', "Chocolat" },{ 'd', "Thé" } };
+			Dictionary<char, string> boissons2 = new() { { 'a', "Sirop" }, { 'b', "Café" }, { 'c', "Chocolat" }, { 'd', "Thé" } };
 			char choixLettre = Input.ReadChoice("Boissons disponibles :", boissons2.Keys, boissons2.Values);
 			Console.Write($"Vous avez choisi du {boissons2[choixLettre]}");
 			Console.WriteLine();
@@ -122,8 +117,6 @@ namespace TestConsole
 						(int[])Enum.GetValues(typeof(ImageTypes)), Enum.GetNames(typeof(ImageTypes)));
 			Console.Write($"Vous avez choisi les images de type {choice}");
 			Console.WriteLine();
-
-			base.Run();
 		}
 	}
 

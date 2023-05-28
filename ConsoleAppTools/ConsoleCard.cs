@@ -1,8 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 using System.Reflection;
-using System.Text;
+using System.ComponentModel.DataAnnotations;
 
 namespace ConsoleAppTools.TConsole
 {
@@ -40,7 +39,7 @@ namespace ConsoleAppTools.TConsole
 			List<int> visiblePropIndex = new List<int>();
 			for (int p = 0; p < props.Length; p++)
 			{
-				DisplayAttribute att = props[p].GetCustomAttribute<DisplayAttribute>();
+				DisplayAttribute? att = props[p].GetCustomAttribute<DisplayAttribute>();
 				
 				// Si la propriété doit être affichée, on mémorise son indice
 				if (att == null || att.ShortName?.ToLower() != "none")
@@ -53,7 +52,7 @@ namespace ConsoleAppTools.TConsole
 				//  ou de la valeur de son attribut Display
 				// [Display(ShortName="None")] sur une propriété indique de ne pas afficher la propriété
 				string label = string.Empty;
-				DisplayAttribute att = props[visiblePropIndex[i]].GetCustomAttribute<DisplayAttribute>();
+				DisplayAttribute? att = props[visiblePropIndex[i]].GetCustomAttribute<DisplayAttribute>();
 				if (att == null)
 					label = props[visiblePropIndex[i]].Name;
 				else if (att.ShortName?.ToLower() != "none")

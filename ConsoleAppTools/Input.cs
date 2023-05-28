@@ -43,21 +43,21 @@ namespace ConsoleAppTools.TConsole
 			}
 
 			bool correct = false;
-			string value;
+			string? value;
 			do
 			{
 				Console.Write(prompt + " : ");
-				value = Console.ReadLine().Trim();
-				if (value.Length < minLength)
+				value = Console.ReadLine()?.Trim();
+				if (value?.Length < minLength)
 					Output.WriteLine(ConsoleColor.Red, $"La valeur doit faire au moins {minLength} caractères");
-				else if (value.Length > maxLength)
+				else if (value?.Length > maxLength)
 					Output.WriteLine(ConsoleColor.Red, $"La valeur ne doit pas excéder {maxLength} caractères");
 				else
 					correct = true;
 
 			} while (!correct);
 
-			return value;
+			return value ?? string.Empty;
 		}
 
 		/// <summary>
@@ -84,7 +84,7 @@ namespace ConsoleAppTools.TConsole
 			do
 			{
 				Console.Write(prompt + " : ");
-				string resp = Console.ReadLine();
+				string? resp = Console.ReadLine();
 				if (int.TryParse(resp, out value))
 					correct = TestValue(value, min, max);
 
@@ -117,7 +117,7 @@ namespace ConsoleAppTools.TConsole
 			do
 			{
 				Console.Write(prompt + " : ");
-				string resp = Console.ReadLine();
+				string? resp = Console.ReadLine();
 				if (decimal.TryParse(resp, out value))
 					correct = TestValue(value, min, max);
 
@@ -155,13 +155,13 @@ namespace ConsoleAppTools.TConsole
 			do
 			{
 				Console.Write(prompt + " : ");
-				string input = Console.ReadLine();
-				if (input == "0" || input.ToUpper() == "N")
+				string? input = Console.ReadLine();
+				if (input == "0" || input?.ToUpper() == "N")
 				{
 					value = false;
 					correct = true;
 				}
-				else if (input == "1" || input.ToUpper() == "O")
+				else if (input == "1" || input?.ToUpper() == "O")
 				{
 					value = true;
 					correct = true;
@@ -189,7 +189,7 @@ namespace ConsoleAppTools.TConsole
 			do
 			{
 				Console.Write(prompt + " : ");
-				string resp = Console.ReadLine();
+				string? resp = Console.ReadLine();
 				correct = DateTime.TryParse(resp, out value);
 			} while (!correct);
 
@@ -253,7 +253,7 @@ namespace ConsoleAppTools.TConsole
 				}
 			}
 
-			string path = string.Empty;
+			string? path = string.Empty;
 			bool pathOK = false;
 			while (!pathOK)
 			{
@@ -269,7 +269,7 @@ namespace ConsoleAppTools.TConsole
 				else pathOK = true;
 			}
 
-			return path;
+			return path ?? string.Empty;
 		}
 
 		/// <summary>
@@ -292,7 +292,7 @@ namespace ConsoleAppTools.TConsole
 			do
 			{
 				Console.Write(prompt + " : ");
-				string resp = Console.ReadLine();
+				string? resp = Console.ReadLine();
 				correct = Guid.TryParse(resp, out value);
 			} while (!correct);
 
@@ -308,7 +308,7 @@ namespace ConsoleAppTools.TConsole
 		/// <param name="options">Liste des choix possibles</param>
 		/// <param name="objects">Liste des objets associés aux options. Chaque objet est affiché en appelant sa méthode ToString</param>/// 
 		/// <returns>Valeur choisie</returns>
-		public static T ReadChoice<T>(string prompt, IEnumerable<T> options, IEnumerable<object> objects) where T : IComparable<T>
+		public static T? ReadChoice<T>(string prompt, IEnumerable<T> options, IEnumerable<object> objects) where T : IComparable<T>
 		{
 			return ReadChoices(prompt, options, objects, false).FirstOrDefault();
 		}
@@ -329,7 +329,7 @@ namespace ConsoleAppTools.TConsole
 			Console.WriteLine();
 
 			// Affichage de la liste des valeurs possibles avec leurs libellés
-			List<string> labels = objects.Select(o => o.ToString()).ToList();
+			List<string?> labels = objects.Select(o => o.ToString()).ToList();
 			int i = 0;
 			foreach (T opt in options) Console.WriteLine($"{opt} : {labels[i++]}");
 			Console.WriteLine();
@@ -342,7 +342,7 @@ namespace ConsoleAppTools.TConsole
 			{
 				correct = true;
 				Console.Write(multiple ? "Vos choix séparés par des virgules : " : "Votre choix : ");			
-				string resp = Console.ReadLine().Replace(" ", "").Replace("\t", "");
+				string resp = Console.ReadLine()!.Replace(" ", "").Replace("\t", "");
 
 				sChoices = multiple ? resp.Split(',', StringSplitOptions.RemoveEmptyEntries) : new string[] { resp };
 
@@ -379,7 +379,7 @@ namespace ConsoleAppTools.TConsole
 				}
 			} while (!correct);
 
-			return tChoices.Distinct().ToList<T>();
+			return tChoices.Distinct().ToList();
 		}
 	}
 }

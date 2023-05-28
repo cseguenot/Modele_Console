@@ -1,36 +1,10 @@
-# Projet TConsole
+# ConsoleAppTools.TConsole
 
 Fournit des outils pour applications console.
 
-![Diagramme de classes](ConsoleAppTools.png)
-
-## ConsoleApplication
-
-Classe abstraite qui modélise une application console avec des pages accessibles via des menus, sur plusieurs niveaux. Gère un dictionnaire de Page en interne
-
-## Page 
-
-Classe abstraite qui modélise une page de l’application avec un titre, sans menu.
-
-L'objet application est injecté en dépendance dans son constructeur. Cela permet notamment de revenir au menu après exécution de la page.
-
 ## MenuPage
 
-Classe abstraite qui dérive de Page et ajoute un menu à la page.
-
-La propriété statique `DefaultOptions` permet de définir des entrées de menu par défaut qui seront automatiquement ajoutées à toutes les pages créées à partir de cette classe.
-
-## Menu
-
-Modélise un menu. Gère en interne un dictionnaire pour les entrées de menus. Ce dictionnaire est consultable dans une version en lecture seule.
-
-On peut ajouter des entrées au menu (classe `Option`) au moyen des deux méthodes surchargées `AddOption`.
-
-La méthode `Prompt` affiche le menu complet, et lance l’action correspondant au menu choisi par l’utilisateur.
-
-## Option
-
-Modélise une entrée de menu, avec un identifiant, un libellé et une action à exécuter lorsqu’on sélectionne cette entrée. L’identifiant est une chaîne de caractère qui est affichée avant le libellé et qui correspond à ce que l’utilisateur doit saisir pour sélectionner cette entrée.
+Gère l'affichage d'une page de menu et l'exécution des actions associées aux menus
 
 ## Input et Output
 
