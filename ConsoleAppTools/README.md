@@ -1,6 +1,6 @@
-# ConsoleAppTools.TConsole
+# ConsoleAppTools
 
-Fournit des outils pour applications console.
+Fournit des outils pour applications console. Ces outils sont utilisés dans le projet Modèle_Console, qui donne des exemples de mise en œuvre de la plupart des fonctionnalités.
 
 ## MenuPage
 
