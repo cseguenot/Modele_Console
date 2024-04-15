@@ -1,6 +1,6 @@
-# ConsoleAppTools
+Le projet ConsoleAppTools fournit les outils décrits ci-dessous pour applications console.
 
-Fournit des outils pour applications console. Ces outils sont utilisés dans le projet Modèle_Console, qui donne des exemples de mise en œuvre de la plupart des fonctionnalités.
+Le projet Modèle_Console donne des exemples de mise en œuvre de ces outils.
 
 ## MenuPage
 

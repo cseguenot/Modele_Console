@@ -5,7 +5,12 @@ VisualStudioVersion = 17.1.32210.238
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Modele_Console", "Modele_Console\Modele_Console.csproj", "{8E8542E3-C0D8-470B-AF5F-B0215AA0C6D9}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleAppTools", "ConsoleAppTools\ConsoleAppTools.csproj", "{9331774D-E72D-4728-87E6-A46AA3F3ADE9}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ConsoleAppTools", "ConsoleAppTools\ConsoleAppTools.csproj", "{9331774D-E72D-4728-87E6-A46AA3F3ADE9}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Éléments de solution", "Éléments de solution", "{51AD9A1F-343B-48A3-8794-775D1E305223}"
+	ProjectSection(SolutionItems) = preProject
+		Readme.md = Readme.md
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
