@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Modele_Console/Modele_Console.csproj" />
+  <Project Path="ConsoleAppTools/ConsoleAppTools.csproj" />
+</Solution>
