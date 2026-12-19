@@ -1,3 +1,8 @@
-Le projet ConsoleAppTools fournit les outils pour applications console décrits dans le fichier README du projet.
+Le projet **ConsoleAppTools** est une librairie d'outils pour applications console :
+ - création de pages et menus
+ - contraintes de saisies
+ - affichage d'objets sous forme de cartes ou tableaux
 
-Le projet Modèle_Console donne des exemples de mise en œuvre de ces outils.
+Plus de détail dans le fichier README du projet.
+
+Le projet **Modèle_Console** donne des exemples de mise en œuvre de ces outils.
